@@ -121,7 +121,9 @@ func main() {
 	if err != nil {
 		fatal("创建内核隧道", err)
 	}
-	l, err := net.Listen("tcp", cfg.Listen)
+	// 仅监听 IPv4：局域网客户端经 IPv4 接入，出站仍走 IPv6 地址池。
+	// 用 tcp4 而非 tcp，避免 Go 在 bindv6only=0 时把通配符地址提升为 IPv6 双栈监听。
+	l, err := net.Listen("tcp4", cfg.Listen)
 	if err != nil {
 		fatal("监听", err)
 	}
