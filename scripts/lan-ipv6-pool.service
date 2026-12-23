@@ -1,0 +1,15 @@
+[Unit]
+Description=LAN IPv6 proxy pool (kernel transparent)
+After=network-online.target lan-ipv6-pool-sync.service
+Wants=network-online.target
+Requires=lan-ipv6-pool-sync.service
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/lan-ipv6-pool -c /etc/lan-ipv6-pool/config.json
+Restart=on-failure
+RestartSec=3
+AmbientCapabilities=CAP_NET_ADMIN
+
+[Install]
+WantedBy=multi-user.target

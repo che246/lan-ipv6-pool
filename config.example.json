@@ -1,0 +1,5 @@
+{
+  "iface": "ens33",
+  "listen": "127.0.0.1:1080",
+  "users": {"alice": "change-me"}
+}
